@@ -2,8 +2,13 @@ import React from 'react';
 import { createBrowserRouter } from 'react-router';
 import Root from '../MainLayout/Root';
 import Home from '../page/Home';
+import Login from '../page/Login';
+import Register from '../page/Register';
+import AllVolunteerNeeds from '../page/AllVolunteerNeeds';
+import ManagePosts from '../page/ManagePosts';
+import AddVolunteerPost from '../page/AddVolunteerPost';
 
-export const router =  createBrowserRouter([
+export const router = createBrowserRouter([
     {
         path: "/",
         Component: Root,
@@ -11,7 +16,29 @@ export const router =  createBrowserRouter([
             {
                 index: true,
                 Component: Home
+            },
+            {
+                path: "/login",
+                Component: Login
+            },
+            {
+                path: "/register",
+                Component: Register
+            },
+            {
+                path: "/all-volunteer-needs",
+                Component: AllVolunteerNeeds
+            },
+            {
+                path: "/add-volunteer-post",
+                Component: AddVolunteerPost
+            },
+            {
+                path: "/manage-posts",
+                Component: ManagePosts
             }
-        ]
-    }
+        ],
+
+    },
+
 ])

@@ -1,14 +1,30 @@
-import React from 'react';
-import { NavLink } from 'react-router';
+import React, { use, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router';
 import Button from '../ui/Button';
 import Container from '../ui/Container';
 import { RiMenu3Fill } from 'react-icons/ri';
+import { AuthContext } from '../context/AuthContext';
+import { IoIosArrowDropdown } from 'react-icons/io';
 
 const Header = () => {
+     const { user,userSignOut } = use(AuthContext)
+    const [isVisible, setIsVisible] = useState(false)
+    const [isCardVisible, setIsCardVisible] = useState(false)
+    const navigate = useNavigate()
+    console.log(user)
+    const handleSignOut = () => {
+        userSignOut()
+            .then(() => console.log("Sign Out Successfully"))
+            .catch((err) => console.warn(err))
+        navigate("/")
+    }
+
+
+
     const navLinks = (
         <>
             <li className='text-white text-[15px]'><NavLink to="/">Home</NavLink></li>
-            <li className='text-white text-[15px]'><NavLink to="/add-post">All volunteer Need posts</NavLink></li>
+            <li className='text-white text-[15px]'><NavLink to="/all-volunteer-needs">All volunteer Need posts</NavLink></li>
         </>
     );
 
@@ -43,12 +59,50 @@ const Header = () => {
                                 </ul>
                             </div>
                         </div>
-                        <NavLink to={"login"}>
-                            <Button btnText={"Register"} btnType={"second"}></Button>
-                        </NavLink>
-                        <NavLink to={"login"}>
-                            <Button btnText={"Login"} btnType={"primary"}></Button>
-                        </NavLink>
+                         {
+                            user ?
+                                <>
+                                    <div onMouseEnter={()=>setIsVisible(true)} 
+                                    onMouseLeave={()=>setIsVisible(false)} 
+                                    onClick={()=>{
+                                        setIsCardVisible(prevSate => !prevSate)
+                                        setIsVisible(false)
+                                    }}
+                                    className='px-3 py-2 bg-main-dark rounded-[50px] flex  items-center gap-2 group  relative'>
+                                        <img className='w-10 h-10 rounded-full object-cover border-2 border-white' src={user.photoURL} alt="" />
+                                        <div>
+                                            <IoIosArrowDropdown size={40} className='text-gray-400 group-hover:text-second duration-700' />
+                                        </div>
+                                        <ul className={`absolute bottom-0 p-5 rounded-md right-0 z-[99] translate-y-[100%] bg-white  w-60 shadow-md shadow-[#d4d4d436] ${isVisible ? "block" : "hidden"}`}>
+                                            <li className='mb-3'>
+                                                <h4 className='text-[20px]  font-medium text-black capitalize'>{user.displayName}</h4>
+                                            </li>
+                                            <li>
+                                                <button onClick={handleSignOut} className='px-6 py-3 rounded-xl bg-two hover:bg-main-light text-white text-[16px] cursor-pointer hover:bg-main duration-700'>Log Out</button>
+                                            </li>
+                                        </ul>
+                                        <ul className={`absolute bottom-0 py-5 rounded-md right-0 z-[99] translate-y-[100%] bg-white  w-60 shadow-md shadow-[#d4d4d436] ${isCardVisible ? "block" : "hidden"}`}>
+                                            <li className='py-3 px-2 border-y border-y-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
+                                                <Link to={"/add-volunteer-post"}>
+                                                Add Volunteer need Post</Link>
+                                            </li>
+                                             <li className='py-3 px-2 border-b border-b-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
+                                                <Link to={"/manage-posts"}>
+                                                Manage My Posts</Link>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </>
+                                :
+                                <>
+                                    <Link to={"/login"}>
+                                        <Button btnText="Login" btnType="second"></Button>
+                                    </Link>
+                                    <Link to={"/register"}>
+                                        <Button btnText="Register" btnType="primary"></Button>
+                                    </Link>
+                                </>
+                        }
                     </div>
                 </div>
             </Container>
