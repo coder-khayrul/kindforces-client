@@ -6,6 +6,8 @@
 @theme{
     --color-main: #02175A;
     --color-two: #FF5F15;
+    --shadow-custom:  rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+    --shadow-cc: rgba(0, 0, 0, 0.1) 0px 4px 12px;
 }
 
 *{
@@ -15,6 +17,35 @@
 
 a.active {
   color: #FF5F15
+}
+/*Date Picker Style*/
+.react-datepicker-wrapper{
+  width: 100%;
+}
+.react-datepicker-wrapper input {
+  width: 100%;
+  padding: 1rem; 
+  border: 1px solid #02175A !important;
+  border-radius: 0.5rem; 
+  background-color: white; 
+  color: #1e293b; 
+  margin-top: 0.5rem; 
+  border: 1px solid var(--main); 
+  transition-duration: 700ms; 
+  outline: none;
+}
+
+.react-datepicker-wrapper input::placeholder {
+  color: #0f172a; /* placeholder-text-slate-900 */
+}
+
+.react-datepicker-wrapper input:focus {
+  color: white; /* focus:text-white */
+  background-color:#02175A /* focus:bg-main */
+}
+
+.react-datepicker-wrapper input:focus::placeholder {
+  color: white; /* focus:placeholder-text-white */
 }
 
 .swiper-pagination-bullet {
