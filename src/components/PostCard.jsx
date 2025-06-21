@@ -3,11 +3,11 @@ import React from 'react';
 import { FiCalendar } from 'react-icons/fi';
 import Button from '../ui/Button';
 import dateFormat from 'dateformat';
+import { Link } from 'react-router';
 const PostCard = ({ postData }) => {
 
     const isoDate = postData.deadline;
     const formattedDate = dateFormat(isoDate, "dd mmmm yyyy");
-console.log(formattedDate);
     return (
         <div className='flex flex-col p-4 rounded-lg group border border-slate-300 hover:shadow-custom duration-700'>
             <div className='relative overflow-hidden'>
@@ -24,7 +24,9 @@ console.log(formattedDate);
 
                 </div>
                 <div></div>
-                <Button btnText={"View Details"} btnType={"primary"} ></Button>
+                <Link to={`/volunteer-need-posts/${postData._id}`}>
+                    <Button btnText={"View Details"} btnType={"primary"}></Button>
+                </Link>
             </div>
         </div>
     );

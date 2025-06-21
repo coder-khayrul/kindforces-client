@@ -7,25 +7,25 @@ import { FiUserPlus } from 'react-icons/fi';
 const HowItWorks = () => {
     const steps = [
         {
-            icon: <GoSearch size={27}/>,
+            icon: <GoSearch size={27} />,
             title: "Find Opportunities",
             description: "Browse volunteer opportunities that match your interests, skills, and availability.",
             step: "01"
         },
         {
-            icon: <FiUserPlus  size={27}/>,
+            icon: <FiUserPlus size={27} />,
             title: "Sign Up & Apply",
             description: "Create your profile and apply for volunteer positions that inspire you.",
             step: "02"
         },
         {
-            icon: <FaRegHeart size={27}/>,
+            icon: <FaRegHeart size={27} />,
             title: "Make an Impact",
             description: "Join the volunteer activity and contribute to meaningful community change.",
             step: "03"
         },
         {
-            icon: <FaRegStar size={27}/>,
+            icon: <FaRegStar size={27} />,
             title: "Track Progress",
             description: "Monitor your volunteer hours and see the collective impact you're making.",
             step: "04"
@@ -36,12 +36,10 @@ const HowItWorks = () => {
         <section className="py-20 px-4 bg-white">
             <Container>
                 <div className="max-w-7xl mx-auto">
-                    <div className="text-center mb-16 animate-fade-in">
-                        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                            How It <span className="text-orange-500">Works</span>
-                        </h2>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                            Getting started with volunteering is simple. Follow these easy steps to begin making a difference.
+                    <div className='flex items-center justify-center flex-col mb-18 gap-3'>
+                        <h2 className='font-semibold text-[30px] md:text-[42px] text-center text-main'>How Volunteering<span className='text-two'> Works Here</span> </h2>
+                        <p className='flex items-center gap-2 text-third text-[15px] font-normal text-center w-[65%]'>
+                            Joining our mission is easy and impactful. Just explore current volunteer requests, sign up for an opportunity that matches your interests, and start making a difference.
                         </p>
                     </div>
 
