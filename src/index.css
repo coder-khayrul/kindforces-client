@@ -27,14 +27,15 @@ a.active {
   padding: 1rem; 
   border: 1px solid #02175A !important;
   border-radius: 0.5rem; 
-  background-color: white; 
   color: #1e293b; 
   margin-top: 0.5rem; 
   border: 1px solid var(--main); 
   transition-duration: 700ms; 
   outline: none;
 }
-
+.react-datepicker__close-icon::after{
+  background-color: red !important;
+}
 .react-datepicker-wrapper input::placeholder {
   color: #0f172a; /* placeholder-text-slate-900 */
 }
