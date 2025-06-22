@@ -29,7 +29,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/all-volunteer-needs",
-                Component: AllVolunteerNeeds
+                Component: AllVolunteerNeeds,
+                loader: () => fetch("http://localhost:3000/all-volunteer-need-posts")
+
             },
             {
                 path: "/add-volunteer-post",

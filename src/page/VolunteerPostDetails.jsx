@@ -10,8 +10,8 @@ const VolunteerPostDetails = () => {
     const isoDate = volunteerPost.deadline;
     const formattedDate = dateFormat(isoDate, "dd mmmm yyyy");
     return (
-        <div className="max-w-4xl mx-auto px-4 py-8">
-            <div className="overflow-hidden shadow-xl border-0">
+        <div className="max-w-full sm:max-w-4xl mx-auto px-4 py-8">
+            <div className="overflow-hidden sm:shadow-xl border-0">
                 {/* Hero Image */}
                 <div className="relative h-80 overflow-hidden">
                     <img
@@ -21,7 +21,7 @@ const VolunteerPostDetails = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6">
-                        <div className="mb-3 bg-green-500 hover:bg-green-600 text-white">
+                        <div className="mb-3 bg-main hover:bg-two text-white inline-flex rounded-[50px] px-5 py-2">
                             {volunteerPost.category}
                         </div>
                         <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
@@ -34,7 +34,7 @@ const VolunteerPostDetails = () => {
                     {/* Description */}
                     <div className="mb-8">
                         <h2 className="text-xl font-semibold text-gray-900 mb-4">About This Opportunity</h2>
-                        <p className="text-gray-700 leading-relaxed text-lg">
+                        <p className="text-gray-700 leading-relaxed text-[16px]">
                             {volunteerPost.description}
                         </p>
                     </div>
@@ -86,7 +86,7 @@ const VolunteerPostDetails = () => {
                                 </div>
                                 <div>
                                     <h4 className="font-medium text-gray-900 mb-1">Organizer Name</h4>
-                                    <p className="text-gray-600">{volunteerPost.organizerName}</p>
+                                    <p className="text-gray-600">{volunteerPost.orgName}</p>
                                 </div>
                             </div>
 
@@ -97,10 +97,10 @@ const VolunteerPostDetails = () => {
                                 <div>
                                     <h4 className="font-medium text-gray-900 mb-1">Contact Email</h4>
                                     <a
-                                        href={`mailto:${volunteerPost.organizerEmail}`}
-                                        className="text-blue-600 hover:text-blue-800 transition-colors break-all"
+                                        href={`mailto:${volunteerPost.orgEmail}`}
+                                        className="text-gray-600 hover:text-orange-500 hover:underline duration-500"
                                     >
-                                        {volunteerPost.organizerEmail}
+                                        {volunteerPost.orgEmail}
                                     </a>
                                 </div>
                             </div>
@@ -109,15 +109,9 @@ const VolunteerPostDetails = () => {
 
                     {/* Call to Action */}
                     <div className="text-center">
-                        <Button
-                            size="lg"
-                            className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white px-8 py-3 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                        >
-                            Be a Volunteer
+                        <Button btnText={"Be a Volunteer"} btnType={"second"}>
                         </Button>
-                        <p className="text-gray-500 mt-3 text-sm">
-                            Join {volunteerPost.vmNumber - 3} others who have already signed up!
-                        </p>
+                       
                     </div>
                 </div>
             </div>
