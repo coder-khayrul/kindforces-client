@@ -1,13 +1,22 @@
-import React, { useContext } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import React, { useEffect, useState } from 'react';
 import Container from '../ui/Container';
-import { useLoaderData } from 'react-router';
 import PostCard from '../components/PostCard';
 import { IoSearchOutline } from 'react-icons/io5';
 
 const AllVolunteerNeeds = () => {
+    const [searchTerm, setSearchTerm] = useState("")
+    const [posts, setPosts] = useState([]);
 
-    const volunteerPosts = useLoaderData();
+    useEffect(() => {
+        fetch(`http://localhost:3000/all-volunteer-need-posts?search=${searchTerm}`)
+            .then(res => res.json())
+            .then(data => setPosts(data))
+    }, [searchTerm])
+
+    const handleSearchInput = (e) => {
+        e.preventDefault();
+        setSearchTerm(e.target.value)
+    }
     return (
         <section className='py-20'>
             <Container>
@@ -21,24 +30,45 @@ const AllVolunteerNeeds = () => {
                 <div className='flex items-center justify-center mb-18'>
                     <form className='relative flex items-center w-[95%] md:w-[80%] xl:w-[700px]'>
                         <input
-                        className='h-[50px] w-full outline-none border rounded-[50px] px-5'
-                         type="search" 
-                         name="postSearch" 
-                         placeholder='Search volunteer opportunities by title'
-                         id="postSearch" 
-                         required />
-                        <button type="submit" className='w-[45px] h-[45px] rounded-full bg-main hover:bg-two text-white grid place-items-center absolute right-[5px] top-[50%] translate-y-[-50%] duration-700 cursor-pointer'>
+                            className='h-[50px] w-full border border-[#02175A20] rounded-[50px] px-5 focus:outline-1 outline-main outline-offset-0 focus:outline-offset-4 duration-700'
+                            onChange={handleSearchInput}
+                            type="search"
+                            name="postSearch"
+                            placeholder='Search volunteer opportunities by title'
+                            id="postSearch"
+                            required />
+                        <button className=' text-[#02175A50] grid place-items-center absolute right-[15px] top-[50%] translate-y-[-50%] duration-700 '>
                             <IoSearchOutline size={25} />
                         </button>
                     </form>
                 </div>
-                <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6'>
+                <div>
+
+                    <p className='mb-10 text-slate-500'>{searchTerm ? `Found ${posts.length} volunteer opportunities matching "${searchTerm}"` : `Showing all ${posts.length} volunteer opportunities`}  </p>
+
                     {
-                        volunteerPosts.map(postData => (
-                            <PostCard postData={postData}></PostCard>
-                        ))
+                        posts.length ? (
+                            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6'>
+                                {posts.map((postData) => (
+                                    <PostCard postData={postData}></PostCard>
+                                ))}
+                            </div>
+                        )
+                            :
+                            (
+                                <div className='flex flex-col items-center justify-center py-5'>
+                                    <div>
+                                        <img className='w-[300px]' src="./image/not-found.jpg" alt="" />
+                                    </div>
+                                    <h1 className='text-4xl font-extrabold'>No Result Found!</h1>
+                                    <p className='text-slate-500 text-center w-[90%] md:w-[60%] mt-4'>We couldn't find any volunteer posts matching your search.
+                                        Try using different keywords or check back later for new opportunities.</p>
+                                </div>
+                            )
                     }
+
                 </div>
+
             </Container>
         </section>
     );
