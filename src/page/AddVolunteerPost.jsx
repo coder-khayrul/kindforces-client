@@ -42,8 +42,6 @@ const AddVolunteerPost = () => {
                 });
             }
             )
-
-
     }
 
     return (

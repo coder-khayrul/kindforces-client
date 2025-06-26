@@ -12,6 +12,7 @@ const Header = () => {
     const [isCardVisible, setIsCardVisible] = useState(false)
     const navigate = useNavigate()
     console.log(user)
+    console.log(user?.email)
     const handleSignOut = () => {
         userSignOut()
             .then(() => console.log("Sign Out Successfully"))
@@ -24,7 +25,7 @@ const Header = () => {
     const navLinks = (
         <>
             <li className='text-white text-[15px]'><NavLink to="/">Home</NavLink></li>
-            <li className='text-white text-[15px]'><NavLink to="/all-volunteer-needs">All volunteer Need posts</NavLink></li>
+            <li className='text-white text-[15px]'><NavLink to={"/all-volunteer-needs"}>All volunteer Need posts</NavLink></li>
         </>
     );
 
@@ -87,7 +88,7 @@ const Header = () => {
                                                 Add Volunteer need Post</Link>
                                             </li>
                                              <li className='py-3 px-2 border-b border-b-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
-                                                <Link to={"/manage-posts"}>
+                                                <Link to={`manage-posts/${user && user.email}`}>
                                                 Manage My Posts</Link>
                                             </li>
                                         </ul>

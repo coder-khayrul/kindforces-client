@@ -8,6 +8,8 @@ import AllVolunteerNeeds from '../page/AllVolunteerNeeds';
 import ManagePosts from '../page/ManagePosts';
 import AddVolunteerPost from '../page/AddVolunteerPost';
 import VolunteerPostDetails from '../page/VolunteerPostDetails';
+import BeAVolunteer from '../page/BeAVolunteer';
+import Loader from '../page/Loader';
 
 export const router = createBrowserRouter([
     {
@@ -43,11 +45,17 @@ export const router = createBrowserRouter([
                 loader: ({ params }) => fetch(`http://localhost:3000/volunteer-need-posts/${params.id}`),
             },
             {
-                path: "/manage-posts",
-                Component: ManagePosts
+                path: "/volunteer-apply/:id",
+                Component: BeAVolunteer,
+                loader: ({ params }) => fetch(`http://localhost:3000/volunteer-need-posts/${params.id}`),
+            },
+            {
+                path: "/manage-posts/:email",
+                Component: ManagePosts,
+                HydrateFallback: Loader,
+                loader: ({params}) => fetch(`http://localhost:3000/volunteer-need-posts/my-posts/${params.email}`)
             }
         ],
-
     },
 
 ])

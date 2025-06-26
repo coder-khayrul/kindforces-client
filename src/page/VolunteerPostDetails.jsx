@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaCalendar, FaEnvelope, FaLocationArrow, FaUser } from 'react-icons/fa6';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 import Button from '../ui/Button';
 import dateFormat from 'dateformat';
 
@@ -109,9 +109,10 @@ const VolunteerPostDetails = () => {
 
                     {/* Call to Action */}
                     <div className="text-center">
-                        <Button btnText={"Be a Volunteer"} btnType={"second"}>
-                        </Button>
-                       
+                        <Link to={`/volunteer-apply/${volunteerPost._id}`}>
+                            <Button btnText={"Be a Volunteer"} btnType={"second"}>
+                            </Button>
+                        </Link>
                     </div>
                 </div>
             </div>

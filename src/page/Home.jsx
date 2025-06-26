@@ -7,7 +7,6 @@ import { useLoaderData } from 'react-router';
 const Home = () => {
 
     const vmPostsData = useLoaderData()
-    console.log(vmPostsData)
     return (
        <>
         <Hero></Hero>

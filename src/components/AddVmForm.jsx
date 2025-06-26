@@ -69,7 +69,7 @@ const AddVmForm = ({handleVmPostForm,setSelectedDate,selectedDate}) => {
                         <span>No. of volunteers needed</span>
                         <FaStarOfLife size={10} className='text-red-400 -translate-y-1' />
                     </label>
-                    <input type="text" name="vmNumber" placeholder="How Many Volunteers You Need?"   className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white  placeholder:text-slate-600 focus:placeholder:text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
+                    <input type="number" name="vmNumber" placeholder="How Many Volunteers You Need?"   className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white  placeholder:text-slate-600 focus:placeholder:text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
                 </div>
                 <div className="mt-4 w-full md:w-1/2">
                     <label className=" text-slate-700 flex items-center gap-2">
