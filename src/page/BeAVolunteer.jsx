@@ -151,7 +151,7 @@ const BeAVolunteer = () => {
                         <div className="mt-4 w-full md:w-1/2">
                             <label className=" text-slate-700 flex items-center gap-2">
                                 <LuUserCog size={20} className='text-main' />
-                                <span>Organizer name</span>
+                                <span>Volunteer name</span>
 
                             </label>
                             <input type="text" name="volunteerName" placeholder="Enter Post Category" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white  placeholder:text-slate-600 focus:placeholder:text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" value={user?.displayName} required readOnly />
@@ -160,7 +160,7 @@ const BeAVolunteer = () => {
                             <label className=" text-slate-700 flex items-center gap-2">
                                 <GoMail size={20}
                                     className='text-main' />
-                                <span>Organizer email</span>
+                                <span>Volunteer email</span>
 
                             </label>
                             <input type="email" name="volunteerEmail" placeholder="Enter Location" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white  placeholder:text-slate-600 focus:placeholder:text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" value={user?.email} required readOnly />

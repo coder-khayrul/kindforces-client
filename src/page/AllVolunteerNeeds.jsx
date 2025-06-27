@@ -37,9 +37,9 @@ const AllVolunteerNeeds = () => {
                             placeholder='Search volunteer opportunities by title'
                             id="postSearch"
                             required />
-                        <button className=' text-[#02175A50] grid place-items-center absolute right-[15px] top-[50%] translate-y-[-50%] duration-700 '>
+                        <div className=' text-[#02175A50] grid place-items-center absolute right-[15px] top-[50%] translate-y-[-50%] duration-700 '>
                             <IoSearchOutline size={25} />
-                        </button>
+                        </div>
                     </form>
                 </div>
                 <div>

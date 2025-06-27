@@ -14,47 +14,67 @@ import PrivateRoute from './PrivateRoute';
 
 export const router = createBrowserRouter([
     {
+        HydrateFallback: Loader,
         path: "/",
         Component: Root,
         children: [
             {
                 index: true,
                 Component: Home,
+                HydrateFallback: Loader,
                 loader: () => fetch("https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts")
             },
             {
                 path: "/login",
+                HydrateFallback: Loader,
                 Component: Login
             },
             {
                 path: "/register",
+                HydrateFallback: Loader,
                 Component: Register
             },
             {
                 path: "/all-volunteer-needs",
                 Component: AllVolunteerNeeds,
+                HydrateFallback: Loader,
                 loader: () => fetch("https://volunteer-management-server-beryl-chi.vercel.app/all-volunteer-need-posts")
 
             },
             {
                 path: "/add-volunteer-post",
+                HydrateFallback: Loader,
                 element: <PrivateRoute><AddVolunteerPost></AddVolunteerPost></PrivateRoute>
             },
             {
                 path: "/volunteer-need-posts/:id",
-                element: <PrivateRoute><VolunteerPostDetails></VolunteerPostDetails></PrivateRoute> ,
+                element: <PrivateRoute><VolunteerPostDetails></VolunteerPostDetails></PrivateRoute>,
+                HydrateFallback: Loader,
                 loader: ({ params }) => fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts/${params.id}`),
             },
             {
                 path: "/volunteer-apply/:id",
                 element: <PrivateRoute><BeAVolunteer></BeAVolunteer></PrivateRoute>,
+                HydrateFallback: Loader,
                 loader: ({ params }) => fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts/${params.id}`),
             },
             {
                 path: "/manage-posts/:email",
                 element: <PrivateRoute><ManagePosts></ManagePosts></PrivateRoute>,
                 HydrateFallback: Loader,
-                loader: ({params}) => fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts/my-posts/${params.email}`)
+                loader: async ({ params }) => {
+
+                    const [myPostsRes, myApplicationsRes] = await Promise.all([
+                        fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts/my-posts/${params.email}`),
+                        fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-applications/my-applications/${params.email}`),
+                    ]);
+
+                    const myPosts = await myPostsRes.json();
+                    const myApplications = await myApplicationsRes.json();
+
+                    return { myPosts, myApplications };
+                }
+
             }
         ],
     },
