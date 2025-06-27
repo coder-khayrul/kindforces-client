@@ -5,7 +5,7 @@ import AddVmForm from '../components/AddVmForm';
 import { motion } from "motion/react"
 import { FaStarOfLife } from 'react-icons/fa';
 import Swal from 'sweetalert2';
-
+import { Helmet } from 'react-helmet';
 
 const AddVolunteerPost = () => {
     const [selectedDate, setSelectedDate] = useState(new Date());
@@ -45,30 +45,35 @@ const AddVolunteerPost = () => {
     }
 
     return (
-        <section className='py-20'>
-            <Container>
-                <div className='flex mb-17 justify-between items-center relative'>
-                    <div className='w-full md:w-1/2'>
-                        <div className='flex items-center gap-2 text-main text-sm mb-2 font-semibold'><FaStarOfLife size={20} className='text-two' /> Let the Right Volunteers Find You</div>
-                        <h2 className='text-[35px] md:text-[40px] lg:text-[45px] font-bold text-main mb-3'> <span className='text-two'>Need Helping Hands?</span> Share Volunteer Opportunity</h2>
-                        <p className='text-slate-700 text-[15px]'>Share your volunteer opportunity by filling out the form below. Include clear details about your needs so passionate volunteers can connect with your cause and make an impact.</p>
+        <>
+            <Helmet>
+                <title>Add Volunteer Post | KindForces</title>
+            </Helmet>
+            <section className='py-20'>
+                <Container>
+                    <div className='flex mb-17 justify-between items-center relative'>
+                        <div className='w-full md:w-1/2'>
+                            <div className='flex items-center gap-2 text-main text-sm mb-2 font-semibold'><FaStarOfLife size={20} className='text-two' /> Let the Right Volunteers Find You</div>
+                            <h2 className='text-[35px] md:text-[40px] lg:text-[45px] font-bold text-main mb-3'> <span className='text-two'>Need Helping Hands?</span> Share Volunteer Opportunity</h2>
+                            <p className='text-slate-700 text-[15px]'>Share your volunteer opportunity by filling out the form below. Include clear details about your needs so passionate volunteers can connect with your cause and make an impact.</p>
+                        </div>
+                        <div className=' absolute bottom-0 right-0 md:relative md:flex w-1/2 items-center justify-center'>
+                            <motion.img
+                                animate={{ y: [0, -20, 0, 20, 0] }}
+                                transition={{
+                                    duration: 12,
+                                    repeat: Infinity,
+                                    ease: "linear",
+                                }}
+                                className='w-70' src="./image/form.png" alt="" />
+                        </div>
                     </div>
-                    <div className=' absolute bottom-0 right-0 md:relative md:flex w-1/2 items-center justify-center'>
-                        <motion.img
-                            animate={{ y: [0, -20, 0, 20, 0] }}
-                            transition={{
-                                duration: 12,
-                                repeat: Infinity,
-                                ease: "linear",
-                            }}
-                            className='w-70' src="./image/form.png" alt="" />
+                    <div className='w-11/12 mx-auto'>
+                        <AddVmForm handleVmPostForm={handleVmPostForm} selectedDate={selectedDate} setSelectedDate={setSelectedDate}></AddVmForm>
                     </div>
-                </div>
-                <div className='w-11/12 mx-auto'>
-                    <AddVmForm handleVmPostForm={handleVmPostForm} selectedDate={selectedDate} setSelectedDate={setSelectedDate}></AddVmForm>
-                </div>
-            </Container>
-        </section>
+                </Container>
+            </section>
+        </>
     );
 };
 

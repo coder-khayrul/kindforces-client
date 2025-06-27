@@ -3,16 +3,20 @@ import Hero from '../components/Hero';
 import HowItWorks from '../components/HowItWork';
 import VolunteerPosts from '../components/VolunteerPosts';
 import { useLoaderData } from 'react-router';
+import { Helmet } from 'react-helmet';
 
 const Home = () => {
 
     const vmPostsData = useLoaderData()
     return (
-       <>
-        <Hero></Hero>
-        <VolunteerPosts vmPostsData={vmPostsData}></VolunteerPosts>
-        <HowItWorks></HowItWorks>
-       </>
+        <>
+            <Helmet>
+                <title>Home | KindForces</title>
+            </Helmet>
+            <Hero></Hero>
+            <VolunteerPosts vmPostsData={vmPostsData}></VolunteerPosts>
+            <HowItWorks></HowItWorks>
+        </>
     );
 };
 

@@ -5,12 +5,13 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { FcGoogle } from 'react-icons/fc';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../context/AuthContext';
+import { Helmet } from 'react-helmet';
 
 const Register = () => {
     const navigate = useNavigate()
     const location = useLocation()
-    const {name, signUpWithEmailPass, setUser, updateUserProfile, signInWithGoogle } = use(AuthContext)
-console.log(name);
+    const { name, signUpWithEmailPass, setUser, updateUserProfile, signInWithGoogle } = use(AuthContext)
+    console.log(name);
     const handleSignInWithGoogle = () => {
         signInWithGoogle()
             .then(result => {
@@ -49,66 +50,71 @@ console.log(name);
                         background: "#091D1C",
                         color: "#fff",
                         buttonsStyling: false,
-                         
+
                     })
                 )
         } else {
-    console.warn("Need Valid Password")
-}
+            console.warn("Need Valid Password")
+        }
 
     }
 
-return (
-    <section className='py-20 bg-main-dark'>
-        <Container>
-           <div className="flex flex-col md:flex-row items-center bg-white rounded-2xl relative">
-                               <div className=" w-full   px-6 lg:px-16 xl:px-12
+    return (
+        <>
+            <Helmet>
+                <title>Register | KindForces</title>
+            </Helmet>
+            <section className='py-20 bg-main-dark'>
+                <Container>
+                    <div className="flex flex-col md:flex-row items-center bg-white rounded-2xl relative">
+                        <div className=" w-full   px-6 lg:px-16 xl:px-12
                    flex flex-col items-center justify-center">
-                                   <div className='flex items-center justify-center flex-col gap-3  pb-15  '>
-                                       <h1 className="text-[30px] md:text-[45px] font-bold leading-tight mb-3 text-center text-main">Together, We Make a Difference! <span className='text-two'>Join Now</span></h1>
-                                       <p className='text-[16px] font-normal text-gray-500   flex items-center gap-2'>
-                                           <IoMdAlert className=' text-main' size={25} />
-                                           Enter the information you entered whlie registering</p>
-                                   </div>
-                                   <div className="w-full lg:w-8/12 p-5 md:p-8 rounded-2xl bg-[#02175A10]">
-                                       <form className="mt-6" onSubmit={handleSignInForm}>
-                            <div>
-                                <label className="block text-third">Full Name</label>
-                                <input type="text" name="name" placeholder="Enter your name" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
+                            <div className='flex items-center justify-center flex-col gap-3  pb-15  '>
+                                <h1 className="text-[30px] md:text-[45px] font-bold leading-tight mb-3 text-center text-main">Together, We Make a Difference! <span className='text-two'>Join Now</span></h1>
+                                <p className='text-[16px] font-normal text-gray-500   flex items-center gap-2'>
+                                    <IoMdAlert className=' text-main' size={25} />
+                                    Enter the information you entered whlie registering</p>
                             </div>
-                            <div className="mt-4">
-                                <label className="block text-third">Photo URL</label>
-                                <input type="text" name="photoURL" placeholder="Enter photo URL" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
-                            </div>
-                            <div className="mt-4">
-                                <label className="block text-third">Email Address</label>
-                                <input type="email" name="email" placeholder="Enter Email Address" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
-                            </div>
+                            <div className="w-full lg:w-8/12 p-5 md:p-8 rounded-2xl bg-[#02175A10]">
+                                <form className="mt-6" onSubmit={handleSignInForm}>
+                                    <div>
+                                        <label className="block text-third">Full Name</label>
+                                        <input type="text" name="name" placeholder="Enter your name" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-third">Photo URL</label>
+                                        <input type="text" name="photoURL" placeholder="Enter photo URL" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-third">Email Address</label>
+                                        <input type="email" name="email" placeholder="Enter Email Address" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
+                                    </div>
 
-                            <div className="mt-4">
-                                <label className="block text-third">Password</label>
-                                <input type="password" name="password" placeholder="Enter Password" minLength="6" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
-                            </div>
-                            <button type="submit" className="w-full block bg-main hover:bg-two focus:bg-two text-white font-semibold rounded-lg duration-700 cursor-pointer
+                                    <div className="mt-4">
+                                        <label className="block text-third">Password</label>
+                                        <input type="password" name="password" placeholder="Enter Password" minLength="6" className="w-full px-4 py-4 rounded-lg bg-main-dark text-slate-800 focus:text-white placeholder-text-slate-900 focus:placeholder-text-white mt-2 border border-main focus:bg-main focus:outline-none duration-700" required />
+                                    </div>
+                                    <button type="submit" className="w-full block bg-main hover:bg-two focus:bg-two text-white font-semibold rounded-lg duration-700 cursor-pointer
               px-4 py-4 mt-6">Register</button>
-                        </form>
-                                       <hr className="my-6 border-slate-400 w-full" />
-                                       <button onClick={handleSignInWithGoogle} type="button" className="w-full block bg-white hover:bg-main-dark focus:bg-main-dark text-main-dark font-semibold rounded-lg px-4 py-4 hover:text-main   cursor-pointer duration-700">
-                                           <div className="flex items-center justify-center ">
-                                               <FcGoogle size={25} />
-                                               <span className="ml-4">
-                                                   Log in
-                                                   with
-                                                   Google</span>
-                                           </div>
-                                       </button>
-                                       <p className="mt-8 text-slate-700">Already have account? <Link to={"/login"} className="text-two hover:underline font-semibold">Login now</Link></p>
-                                   </div>
-                               </div>
-                           </div>
-        </Container>
-    </section>
-);
+                                </form>
+                                <hr className="my-6 border-slate-400 w-full" />
+                                <button onClick={handleSignInWithGoogle} type="button" className="w-full block bg-white hover:bg-main-dark focus:bg-main-dark text-main-dark font-semibold rounded-lg px-4 py-4 hover:text-main   cursor-pointer duration-700">
+                                    <div className="flex items-center justify-center ">
+                                        <FcGoogle size={25} />
+                                        <span className="ml-4">
+                                            Log in
+                                            with
+                                            Google</span>
+                                    </div>
+                                </button>
+                                <p className="mt-8 text-slate-700">Already have account? <Link to={"/login"} className="text-two hover:underline font-semibold">Login now</Link></p>
+                            </div>
+                        </div>
+                    </div>
+                </Container>
+            </section>
+        </>
+    );
 };
 
 export default Register;
