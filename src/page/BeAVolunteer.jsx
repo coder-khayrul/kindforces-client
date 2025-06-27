@@ -27,7 +27,7 @@ const BeAVolunteer = () => {
         const formData = new FormData(form);
         const vmPostData = Object.fromEntries(formData.entries());
 
-        fetch("http://localhost:3000/volunteer-applications", {
+        fetch("https://volunteer-management-server-beryl-chi.vercel.app/volunteer-applications", {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json"

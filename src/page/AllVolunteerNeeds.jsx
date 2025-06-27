@@ -8,7 +8,7 @@ const AllVolunteerNeeds = () => {
     const [posts, setPosts] = useState([]);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/all-volunteer-need-posts?search=${searchTerm}`)
+        fetch(`https://volunteer-management-server-beryl-chi.vercel.app/all-volunteer-need-posts?search=${searchTerm}`)
             .then(res => res.json())
             .then(data => setPosts(data))
     }, [searchTerm])

@@ -18,7 +18,7 @@ const AddVolunteerPost = () => {
         const formData = new FormData(form);
         const vmPostData = Object.fromEntries(formData.entries());
         vmPostData.deadline = selectedDate
-        fetch("http://localhost:3000/volunteer-need-posts", {
+        fetch("https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts", {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json"
