@@ -32,7 +32,7 @@ const AddVolunteerPost = () => {
                     title: "Post Successfully Added!",
                     icon: "success",
                     draggable: true,
-                    background: "#102B2A",
+                    background: "#02175A",
                     timer: 3000,
                     color: "#fff",
                     buttonsStyling: false,

@@ -15,7 +15,6 @@ const ManagePosts = () => {
     const { email } = useParams()
 
     const currentDate = new Date();
-    console.log(currentDate)
     if (user && user.email !== email) {
         return <Navigate to={"/error"}></Navigate>
     }

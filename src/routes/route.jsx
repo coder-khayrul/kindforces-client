@@ -11,9 +11,11 @@ import VolunteerPostDetails from '../page/VolunteerPostDetails';
 import BeAVolunteer from '../page/BeAVolunteer';
 import Loader from '../page/Loader';
 import PrivateRoute from './PrivateRoute';
+import ErrorPage from '../page/ErrorPage';
 
 export const router = createBrowserRouter([
     {
+        errorElement: <ErrorPage></ErrorPage>,
         HydrateFallback: Loader,
         path: "/",
         Component: Root,

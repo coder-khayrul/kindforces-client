@@ -33,7 +33,6 @@ const Login = () => {
         setError("")
         signInWithGoogle()
             .then(result => {
-                console.log(result.user)
                 setUser(result.user)
                 navigate(location?.state || "/")
             })

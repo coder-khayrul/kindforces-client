@@ -10,12 +10,10 @@ import { Helmet } from 'react-helmet';
 const Register = () => {
     const navigate = useNavigate()
     const location = useLocation()
-    const { name, signUpWithEmailPass, setUser, updateUserProfile, signInWithGoogle } = use(AuthContext)
-    console.log(name);
+    const { signUpWithEmailPass, setUser, updateUserProfile, signInWithGoogle } = use(AuthContext)
     const handleSignInWithGoogle = () => {
         signInWithGoogle()
             .then(result => {
-                console.log(result.user)
                 setUser(result.user)
                 navigate(location?.state || "/")
             })

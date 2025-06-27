@@ -38,9 +38,8 @@ const AuthProvider = ({ children }) => {
                 setUser(...auth.currentUser,...updatedData)
             }
         } 
-        const name = "Khayrul";
+
     const userInfo = {
-        name,
         user,
         setUser,
         signUpWithEmailPass,
