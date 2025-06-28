@@ -12,6 +12,7 @@ import BeAVolunteer from '../page/BeAVolunteer';
 import Loader from '../page/Loader';
 import PrivateRoute from './PrivateRoute';
 import ErrorPage from '../page/ErrorPage';
+import UpdateVmPost from '../page/UpdateVmPost';
 
 export const router = createBrowserRouter([
     {
@@ -59,6 +60,11 @@ export const router = createBrowserRouter([
                 element: <PrivateRoute><BeAVolunteer></BeAVolunteer></PrivateRoute>,
                 HydrateFallback: Loader,
                 loader: ({ params }) => fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts/${params.id}`),
+            },
+            {
+                path: "/volunteer-need-post/update-post/:id",
+                element: <PrivateRoute><UpdateVmPost></UpdateVmPost></PrivateRoute>,
+                loader: ({params}) => fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts/${params.id}`)
             },
             {
                 path: "/manage-posts/:email",

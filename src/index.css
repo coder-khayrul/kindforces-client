@@ -20,6 +20,14 @@
 a.active {
   color: #FF5F15
 }
+.popup-btn{
+  background-color: #FF5F15;
+  color: white;
+  padding: 10px 20px ;
+  font-size: 16px;
+  border-radius: 10px;
+  font-weight: 500;
+}
 /*Date Picker Style*/
 .react-datepicker-wrapper{
   width: 100%;

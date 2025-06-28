@@ -11,8 +11,6 @@ const Header = () => {
     const [isVisible, setIsVisible] = useState(false)
     const [isCardVisible, setIsCardVisible] = useState(false)
     const navigate = useNavigate()
-    console.log(user)
-    console.log(user?.email)
     const handleSignOut = () => {
         userSignOut()
             .then(() => console.log("Sign Out Successfully"))
