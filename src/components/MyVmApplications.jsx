@@ -1,11 +1,51 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import dateFormat from 'dateformat';
 import { FiEdit } from 'react-icons/fi';
 import Button from '../ui/Button';
 import { RiDeleteBinLine } from 'react-icons/ri';
+import Swal from 'sweetalert2';
 
 const MyVmApplications = ({ myApplications }) => {
+    const [applications, setApplications] = useState([]);
+    useEffect(() => {
+        setApplications(myApplications)
+    }, [myApplications])
+    const handleApplicationDelete = (id) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#02175A",
+            cancelButtonColor: "#FF5F15",
+            background: "#02175A",
+            color: "#fff",
+            confirmButtonText: "Yes, Cancle it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-applications/${id}`, {
+                    method: 'DELETE',
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount) {
+                            const otherApplications = myApplications.filter(post => post._id != id)
+                            setApplications(otherApplications)
+                            Swal.fire({
+                                title: "Cancled!",
+                                text: "Request has been cancled successfully",
+                                icon: "success",
+                                timer: 3000,
+                                background: "#02175A",
+                                color: "#fff",
+                            });
+                        }
+                    })
+            }
+        });
+    }
+
     return (
         <table id='table' className="table border border-[#02175A10] shadow-cc">
             <thead>
@@ -20,8 +60,8 @@ const MyVmApplications = ({ myApplications }) => {
             </thead>
             <tbody>
                 {
-                    myApplications.length > 0 ?
-                        myApplications.map(application => (
+                    applications.length > 0 ?
+                        applications.map(application => (
                             <tr key={application._id} className='h-14 hover:!bg-[#02175A50] duration-400'>
                                 <th>{application.title}</th>
                                 <td>{application.orgName}</td>
@@ -32,10 +72,9 @@ const MyVmApplications = ({ myApplications }) => {
                                 </td>
                                 <td>
                                     <div className='flex gap-2 items-center'>
-                                        <button className='h-10 w-10 grid place-items-center border border-main bg-white cursor-pointer rounded-md hover:bg-main duration-700  group'>
-                                            <FiEdit size={18} className='text-main group-hover:text-white duration-700' />
-                                        </button>
-                                        <button className='h-10 w-10 grid place-items-center border bg-white border-two rounded-md hover:bg-two duration-700 cursor-pointer  group '>
+                                        <button
+                                            onClick={() => handleApplicationDelete(application._id)}
+                                            className='h-10 w-10 grid place-items-center border bg-white border-two rounded-md hover:bg-two duration-700 cursor-pointer  group '>
                                             <RiDeleteBinLine size={18} className='text-two group-hover:text-white duration-700' />
                                         </button>
                                     </div>

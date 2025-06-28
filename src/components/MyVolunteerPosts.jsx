@@ -1,21 +1,52 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import dateFormat from 'dateformat';
 import { FiEdit } from 'react-icons/fi';
 import Button from '../ui/Button';
 import { RiDeleteBinLine } from 'react-icons/ri';
+import Swal from 'sweetalert2';
 
 const MyVolunteerPosts = ({ myPosts }) => {
+    const [vmPosts, setVmPost] = useState([]);
 
     const currentDate = new Date();
-    const handleUpdateForm = (e) => {
-        console.log(e.target)
-    }
-    const handlePostUpdate = (id) => {
-        console.log(id, "updated post")
-    }
+
+      useEffect(() => {
+        setVmPost(myPosts);
+    }, [myPosts]);
     const handlePostDelete = (id) => {
-        console.log(id, "Post Deleteed!")
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#02175A",
+            cancelButtonColor: "#FF5F15",
+            background: "#02175A",
+            color: "#fff",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`https://volunteer-management-server-beryl-chi.vercel.app/volunteer-need-posts/${id}`, {
+                    method: 'DELETE',
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount) {
+                            const otherPosts = myPosts.filter(post => post._id != id)
+                            setVmPost(otherPosts)
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your file has been deleted.",
+                                icon: "success",
+                                timer: 3000,
+                                background: "#02175A",
+                                color: "#fff",
+                            });
+                        }
+                    })
+            }
+        });
     }
     return (
         <table id='table' className="table border border-[#02175A10] shadow-cc">
@@ -31,8 +62,8 @@ const MyVolunteerPosts = ({ myPosts }) => {
             </thead>
             <tbody>
                 {
-                    myPosts.length > 0 ?
-                        myPosts.map(post => (
+                    vmPosts.length > 0 ?
+                        vmPosts.map(post => (
                             <tr key={post._id} className='h-14 hover:!bg-[#02175A50] duration-400'>
                                 <th>{post.title}</th>
                                 <td>{post.location}</td>
