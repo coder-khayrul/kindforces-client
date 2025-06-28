@@ -4,6 +4,7 @@ import { Link, useLoaderData } from 'react-router';
 import Button from '../ui/Button';
 import dateFormat from 'dateformat';
 import { Helmet } from 'react-helmet';
+import { FiAlertCircle } from 'react-icons/fi';
 
 const VolunteerPostDetails = () => {
 
@@ -114,10 +115,20 @@ const VolunteerPostDetails = () => {
 
                         {/* Call to Action */}
                         <div className="text-center">
-                            <Link to={`/volunteer-apply/${volunteerPost._id}`}>
+                            {
+                                volunteerPost.vmNumber >0 ?
+                                <Link to={`/volunteer-apply/${volunteerPost._id}`}>
                                 <Button btnText={"Be a Volunteer"} btnType={"second"}>
                                 </Button>
-                            </Link>
+                            </Link> :
+                            <div className='bg-orange-50 border-orange-600 text-orange-700 flex items-center justify-center py-3 rounded-lg gap-2'>
+                                <FiAlertCircle size={25} />
+                                <span className="inline-flex items-center gap-2 px-4 py-2 font-semibold text-[16]">
+                                    Already volunteer hiring ended. Wait for next opportunity.
+                                </span>
+                            </div>
+                            }
+                            
                         </div>
                     </div>
                 </div>

@@ -38,7 +38,7 @@ const HowItWorks = () => {
                 <div className="max-w-7xl mx-auto">
                     <div className='flex items-center justify-center flex-col mb-18 gap-3'>
                         <h2 className='font-semibold text-[30px] md:text-[42px] text-center text-main'>How Volunteering<span className='text-two'> Works Here</span> </h2>
-                        <p className='flex items-center gap-2 text-third text-[15px] font-normal text-center w-[65%]'>
+                        <p className='flex items-center gap-2 text-third text-[15px] font-normal text-center w-[98%] lg:w-[65%]'>
                             Joining our mission is easy and impactful. Just explore current volunteer requests, sign up for an opportunity that matches your interests, and start making a difference.
                         </p>
                     </div>

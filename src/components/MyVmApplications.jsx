@@ -81,7 +81,7 @@ const MyVmApplications = ({ myApplications }) => {
                                 </td>
                             </tr>
                         )) :
-                        <tr>
+                        <tr className='!bg-white'>
                             <td colSpan="6" className="text-center py-10">
                                 <div className="flex flex-col items-center justify-center">
                                     <img className="w-[150px]" src="/image/not-found.jpg" alt="Not Found" />

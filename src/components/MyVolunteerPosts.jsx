@@ -49,7 +49,7 @@ const MyVolunteerPosts = ({ myPosts }) => {
         });
     }
     return (
-        <table id='table' className="table border border-[#02175A10] shadow-cc">
+        <table id='table' className="table border border-[#02175A10] shadow-cc  bg-white">
             <thead>
                 <tr className='bg-[#02175A10] h-12 '>
                     <th>Title</th>
@@ -94,7 +94,7 @@ const MyVolunteerPosts = ({ myPosts }) => {
                                 </td>
                             </tr>
                         )) :
-                        <tr>
+                        <tr className='!bg-white'>
                             <td colSpan="6" className="text-center py-10">
                                 <div className="flex flex-col items-center justify-center">
                                     <img className="w-[150px]" src="/image/not-found.jpg" alt="Not Found" />
