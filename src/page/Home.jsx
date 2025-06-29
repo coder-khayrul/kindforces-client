@@ -5,6 +5,7 @@ import VolunteerPosts from '../components/VolunteerPosts';
 import { useLoaderData } from 'react-router';
 import { Helmet } from 'react-helmet';
 import AboutSection from '../components/AboutSection';
+import NewsSection from '../components/NewsSection';
 
 const Home = () => {
 
@@ -18,6 +19,7 @@ const Home = () => {
             <VolunteerPosts vmPostsData={vmPostsData}></VolunteerPosts>
             <AboutSection></AboutSection>
             <HowItWorks></HowItWorks>
+            <NewsSection></NewsSection>
         </>
     );
 };
