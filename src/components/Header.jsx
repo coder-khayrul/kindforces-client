@@ -7,7 +7,7 @@ import { AuthContext } from '../context/AuthContext';
 import { IoIosArrowDropdown } from 'react-icons/io';
 
 const Header = () => {
-     const { user,userSignOut } = use(AuthContext)
+    const { user, userSignOut } = use(AuthContext)
     const [isVisible, setIsVisible] = useState(false)
     const [isCardVisible, setIsCardVisible] = useState(false)
     const navigate = useNavigate()
@@ -18,8 +18,6 @@ const Header = () => {
         navigate("/")
     }
 
-
-
     const navLinks = (
         <>
             <li className='text-white text-[15px]'><NavLink to="/">Home</NavLink></li>
@@ -27,11 +25,10 @@ const Header = () => {
         </>
     );
 
-
     return (
-        <header>
+        <header className='bg-white py-3'>
             <Container>
-                <div className="navbar bg-main px-5 py-2 rounded-lg  md:rounded-2xl mt-3">
+                <div className="navbar bg-main px-5 py-2 rounded-lg  md:rounded-2xl">
                     <div className="navbar-start">
                         <div className=" text-xl">
                             <img className='w-8/12 md:w-full' src="./image/kindforces.png" alt="" />
@@ -48,7 +45,7 @@ const Header = () => {
                             <div className="drawer-content">
                                 {/* Page content here */}
                                 <label htmlFor="my-drawer" className=" drawer-button text-white cursor-pointer">
-                                    <RiMenu3Fill size={30}/>
+                                    <RiMenu3Fill size={30} />
                                 </label>
                             </div>
                             <div className="drawer-side bg-[#02175a40]">
@@ -58,16 +55,16 @@ const Header = () => {
                                 </ul>
                             </div>
                         </div>
-                         {
+                        {
                             user ?
                                 <>
-                                    <div onMouseEnter={()=>setIsVisible(true)} 
-                                    onMouseLeave={()=>setIsVisible(false)} 
-                                    onClick={()=>{
-                                        setIsCardVisible(prevSate => !prevSate)
-                                        setIsVisible(false)
-                                    }}
-                                    className='px-3 py-2 bg-main-dark rounded-[50px] flex  items-center gap-2 group  relative'>
+                                    <div onMouseEnter={() => setIsVisible(true)}
+                                        onMouseLeave={() => setIsVisible(false)}
+                                        onClick={() => {
+                                            setIsCardVisible(prevSate => !prevSate)
+                                            setIsVisible(false)
+                                        }}
+                                        className='px-3 py-2 bg-main-dark rounded-[50px] flex  items-center gap-2 group  relative'>
                                         <img className='w-10 h-10 rounded-full object-cover border-2 border-white' src={user.photoURL} alt="" />
                                         <div>
                                             <IoIosArrowDropdown size={40} className='text-gray-400 group-hover:text-second duration-700' />
@@ -83,11 +80,11 @@ const Header = () => {
                                         <ul className={`absolute bottom-0 py-5 rounded-md right-0 z-[99] translate-y-[100%] bg-white  w-60 shadow-md shadow-[#d4d4d436] ${isCardVisible ? "block" : "hidden"}`}>
                                             <li className='py-3 px-2 border-y border-y-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
                                                 <Link to={"/add-volunteer-post"}>
-                                                Add Volunteer need Post</Link>
+                                                    Add Volunteer need Post</Link>
                                             </li>
-                                             <li className='py-3 px-2 border-b border-b-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
+                                            <li className='py-3 px-2 border-b border-b-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
                                                 <Link to={`manage-posts/${user && user.email}`}>
-                                                Manage My Posts</Link>
+                                                    Manage My Posts</Link>
                                             </li>
                                         </ul>
                                     </div>

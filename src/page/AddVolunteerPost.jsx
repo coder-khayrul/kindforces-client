@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import Container from '../ui/Container';
 import AddVmForm from '../components/AddVmForm';
 // React
@@ -6,10 +6,18 @@ import { motion } from "motion/react"
 import { FaStarOfLife } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import { Helmet } from 'react-helmet';
+import { AuthContext } from '../context/AuthContext';
 
 const AddVolunteerPost = () => {
+    // const {user} = use(AuthContext)
     const [selectedDate, setSelectedDate] = useState(new Date());
 
+    // fetch("", {
+    //     headers:{
+    //         Authorization: `Bearer ${user.accessToken}`
+    //     }
+    // })
+    // .then()
 
 
     const handleVmPostForm = (e) => {

@@ -3,12 +3,17 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-@theme{
-    --color-main: #02175A;
+
+  @theme{
+        --color-main: #02175A;
     --color-two: #FF5F15;
+    --color-second: #fff;
     --shadow-custom:  rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
     --shadow-cc: rgba(0, 0, 0, 0.1) 0px 4px 12px;
-}
+  }
+
+
+
 
 *{
      font-family: "Nunito", sans-serif;

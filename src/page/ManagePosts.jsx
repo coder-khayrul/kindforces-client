@@ -20,6 +20,9 @@ const ManagePosts = () => {
     if (user && user.email !== email) {
         return <Navigate to={"/error"}></Navigate>
     }
+
+    fetch("")
+
     return (
         <>
             <Helmet>

@@ -17,8 +17,8 @@ const Home = () => {
             </Helmet>
             <Hero></Hero>
             <VolunteerPosts vmPostsData={vmPostsData}></VolunteerPosts>
-            <AboutSection></AboutSection>
             <HowItWorks></HowItWorks>
+            <AboutSection></AboutSection>
             <NewsSection></NewsSection>
         </>
     );

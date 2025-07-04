@@ -9,7 +9,7 @@ const Slide = ({content}) => {
                 <div className="mb-16 lg:mb-0 lg:max-w-lg lg:pr-5">
                     <div className="max-w-xl mb-8">
                         <div>
-                            <p className="inline-block px-5 py-2 mb-4 text-[13px] font-semibold tracking-wider uppercase bg-bg text-main bg-[#02175A20] rounded-[50px]">Join the Mission</p>
+                            <p className="inline-block px-5 py-2 mb-4 text-[13px] font-semibold tracking-wider uppercase bg-bg text-main  rounded-[50px]">Join the Mission</p>
                         </div>
                         <h2 className="font-sans font-bold tracking-tight text-gray-900 text-[25px] md:text-5xl  sm:leading-none md:leading-[3.5rem]  mb-6">
                             {content.preTitle}

@@ -4,12 +4,14 @@ import { FaStarOfLife } from 'react-icons/fa';
 import PostCard from './PostCard';
 // React
 import { motion } from "motion/react"
+import Button from '../ui/Button';
+import { Link } from 'react-router';
 
 
 const VolunteerPosts = ({ vmPostsData }) => {
 
     return (
-        <section className='pb-20'>
+        <section className='pb-20 bg-white'>
             <Container>
                 <div className='flex mb-17 justify-between items-center'>
                     <div className='w-full md:w-1/2'>
@@ -35,6 +37,11 @@ const VolunteerPosts = ({ vmPostsData }) => {
                         ))
                     }
 
+                </div>
+                <div className='flex items-center justify-center mt-15'>
+                    <Link to={"/all-volunteer-needs"}>
+                        <Button btnText={'Show All'} btnType={'second'} />
+                    </Link>
                 </div>
             </Container>
         </section>
