@@ -28,7 +28,7 @@ const ManagePosts = () => {
             <Helmet>
                 <title>Manage Posts | KindForces</title>
             </Helmet>
-            <section className='py-20'>
+            <section className='py-20 bg-second'>
                 <Container>
                     <div className='flex flex-col gap-20'>
                         <div className="overflow-x-auto">

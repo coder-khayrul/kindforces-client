@@ -6,12 +6,12 @@ const ErrorPage = () => {
     return (
         <>
             <Header></Header>
-            <div className='py-20 flex min-h-screen flex-col items-center'>
+            <div className='py-20 flex min-h-screen flex-col items-center bg-second'>
                 <img className='w-[280px] mx-auto' src="/image/error.svg" alt="" />
-                <h2 className='text-main-light font-bold text-4xl mt-5'>404 - Page Not Found</h2>
-                <p className='text-[#666] mt-3 mb-10 text-center'>The page you are looking for doesn't exist OR Your Are unable to visit this page.</p>
+                <h2 className='text-txt1 font-bold text-4xl mt-5'>404 - Page Not Found</h2>
+                <p className='text-txt2 mt-3 mb-10 text-center'>The page you are looking for doesn't exist OR Your Are unable to visit this page.</p>
                 <Link to={"/"}>
-                    <button className="bg-main-dark text-white px-8 py-3 rounded-[50px] text-[15px] font-medium border border-transparent hover:bg-third hover:text-white hover:border-third duration-700 cursor-pointer">Go To Back Home</button>
+                    <button className="bg-rev text-white px-8 py-3 rounded-[50px] text-[15px] font-medium border border-transparent hover:bg-third hover:text-white hover:border-third duration-700 cursor-pointer">Go To Back Home</button>
                 </Link>
             </div>
         </>

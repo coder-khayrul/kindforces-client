@@ -11,13 +11,13 @@ import { Link } from 'react-router';
 const VolunteerPosts = ({ vmPostsData }) => {
 
     return (
-        <section className='pb-20 bg-white'>
+        <section className='pb-20 bg-second'>
             <Container>
                 <div className='flex mb-17 justify-between items-center'>
                     <div className='w-full md:w-1/2'>
-                        <div className='flex items-center gap-2 text-main text-sm mb-2 font-semibold'><FaStarOfLife size={20} className='text-two' /> Featured Calls for Help</div>
-                        <h2 className='text-[45px] font-bold text-main mb-3'>Explore Urgent <span className='text-two'>Volunteer Needs</span></h2>
-                        <p className='text-slate-700 text-[15px]'>Join hands with communities in need. Discover ongoing opportunities where your time, skills, and kindness can create a meaningful difference today.</p>
+                        <div className='flex items-center gap-2 text-txt2 text-sm mb-2 font-semibold'><FaStarOfLife size={20} className='text-two' /> Featured Calls for Help</div>
+                        <h2 className='text-[45px] font-bold text-txt1 mb-3'>Explore Urgent <span className='text-two'>Volunteer Needs</span></h2>
+                        <p className='text-txt2 text-[15px]'>Join hands with communities in need. Discover ongoing opportunities where your time, skills, and kindness can create a meaningful difference today.</p>
                     </div>
                     <div className='w-1/2 flex items-center justify-center'>
                         <motion.img

@@ -5,6 +5,7 @@ import Container from '../ui/Container';
 import { RiMenu3Fill } from 'react-icons/ri';
 import { AuthContext } from '../context/AuthContext';
 import { IoIosArrowDropdown } from 'react-icons/io';
+import ThemeToggle from './ThemeToggle';
 
 const Header = () => {
     const { user, userSignOut } = use(AuthContext)
@@ -26,7 +27,7 @@ const Header = () => {
     );
 
     return (
-        <header className='bg-white py-3'>
+        <header className='bg-second py-3'>
             <Container>
                 <div className="navbar bg-main px-5 py-2 rounded-lg  md:rounded-2xl">
                     <div className="navbar-start">
@@ -55,6 +56,7 @@ const Header = () => {
                                 </ul>
                             </div>
                         </div>
+                        <ThemeToggle/>
                         {
                             user ?
                                 <>
@@ -67,22 +69,22 @@ const Header = () => {
                                         className='px-3 py-2 bg-main-dark rounded-[50px] flex  items-center gap-2 group  relative'>
                                         <img className='w-10 h-10 rounded-full object-cover border-2 border-white' src={user.photoURL} alt="" />
                                         <div>
-                                            <IoIosArrowDropdown size={40} className='text-gray-400 group-hover:text-second duration-700' />
+                                            <IoIosArrowDropdown size={40} className='text-slate-200 group-hover:text-two duration-700' />
                                         </div>
-                                        <ul className={`absolute bottom-0 p-5 rounded-md right-0 z-[99] translate-y-[100%] bg-white  w-60 shadow-md shadow-[#d4d4d436] ${isVisible ? "block" : "hidden"}`}>
+                                        <ul className={`absolute bottom-0 p-5 rounded-md right-0 z-[99] translate-y-[100%] bg-second  w-60 shadow-md shadow-[#d4d4d436] ${isVisible ? "block" : "hidden"}`}>
                                             <li className='mb-3'>
-                                                <h4 className='text-[20px]  font-medium text-black capitalize'>{user.displayName}</h4>
+                                                <h4 className='text-[20px]  font-medium text-txt capitalize'>{user.displayName}</h4>
                                             </li>
                                             <li>
                                                 <button onClick={handleSignOut} className='px-6 py-3 rounded-xl bg-two hover:bg-main-light text-white text-[16px] cursor-pointer hover:bg-main duration-700'>Log Out</button>
                                             </li>
                                         </ul>
-                                        <ul className={`absolute bottom-0 py-5 rounded-md right-0 z-[99] translate-y-[100%] bg-white  w-60 shadow-md shadow-[#d4d4d436] ${isCardVisible ? "block" : "hidden"}`}>
-                                            <li className='py-3 px-2 border-y border-y-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
+                                        <ul className={`absolute bottom-0 py-5 rounded-md right-0 z-[99] translate-y-[100%] bg-second  w-60 shadow-md shadow-[#d4d4d436] ${isCardVisible ? "block" : "hidden"}`}>
+                                            <li className='py-3 px-2 border-y border-y-light-border hover:bg-main duration-700 hover:text-white text-center'>
                                                 <Link to={"/add-volunteer-post"}>
                                                     Add Volunteer need Post</Link>
                                             </li>
-                                            <li className='py-3 px-2 border-b border-b-slate-400 hover:bg-main duration-700 hover:text-white text-center'>
+                                            <li className='py-3 px-2 border-b border-b-light-border hover:bg-main duration-700 hover:text-white text-center'>
                                                 <Link to={`manage-posts/${user && user.email}`}>
                                                     Manage My Posts</Link>
                                             </li>

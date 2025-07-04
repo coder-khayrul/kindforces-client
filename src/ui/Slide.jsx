@@ -9,13 +9,13 @@ const Slide = ({content}) => {
                 <div className="mb-16 lg:mb-0 lg:max-w-lg lg:pr-5">
                     <div className="max-w-xl mb-8">
                         <div>
-                            <p className="inline-block px-5 py-2 mb-4 text-[13px] font-semibold tracking-wider uppercase bg-bg text-main  rounded-[50px]">Join the Mission</p>
+                            <p className="inline-block px-5 py-2 mb-4 text-[13px] font-semibold tracking-wider uppercase bg-main text-white  rounded-[50px]">Join the Mission</p>
                         </div>
-                        <h2 className="font-sans font-bold tracking-tight text-gray-900 text-[25px] md:text-5xl  sm:leading-none md:leading-[3.5rem]  mb-6">
+                        <h2 className="font-sans font-bold tracking-tight text-txt text-[25px] md:text-5xl  sm:leading-none md:leading-[3.5rem]  mb-6">
                             {content.preTitle}
                             <span className="inline-block text-two">{content.postTitle}</span>
                         </h2>
-                        <p className="text-gray-700 text-base md:text-lg">{content.subtitle}.</p>
+                        <p className="text-txt2 text-base md:text-lg">{content.subtitle}.</p>
                     </div>
                     <div>
                         {

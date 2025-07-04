@@ -49,9 +49,9 @@ const MyVolunteerPosts = ({ myPosts }) => {
         });
     }
     return (
-        <table id='table' className="table border border-[#02175A10] shadow-cc  bg-white">
+        <table id='table' className="table border border-light-border shadow-cc  bg-second">
             <thead>
-                <tr className='bg-[#02175A10] h-12 '>
+                <tr className='bg-light h-12 '>
                     <th>Title</th>
                     <th>Location</th>
                     <th>Volunteers Needed</th>

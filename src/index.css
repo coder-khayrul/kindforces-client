@@ -8,10 +8,27 @@
         --color-main: #02175A;
     --color-two: #FF5F15;
     --color-second: #fff;
+        --color-light: #02175A10;
+        --color-txt: #101828;
+        --color-txt2:#364153;
+        --color-light-border: #cad5e2;
+        --color-txt1: #02175A;
+        --color-rev: #02175A;
     --shadow-custom:  rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
     --shadow-cc: rgba(0, 0, 0, 0.1) 0px 4px 12px;
   }
 
+ [data-theme="dark"]{
+     --color-main: #02175A;
+    --color-two: #FF5F15;
+    --color-second: #071647;
+    --color-light: #1b2853;
+    --color-txt: #fff;
+    --color-txt2: #ffffff85;
+      --color-light-border: #1b2853;
+      --color-txt1: #fff;
+      --color-rev: #FF5F15;
+ }
 
 
 
@@ -24,6 +41,11 @@
 }
 a.active {
   color: #FF5F15
+}
+
+/*news section style*/
+.custom-bg{
+  background: linear-gradient(to right, #eff6ff, #fff7ed);
 }
 .popup-btn{
   background-color: #FF5F15;
@@ -79,7 +101,21 @@ a.active {
   /* your active dot color */
   width: 25px !important;
 }
-
+[data-theme="dark"]{
+  .custom-bg{
+  background: linear-gradient(to right, rgb(197, 84, 9),#02175A);
+}
+  .swiper-pagination-bullet-active {
+  background: #FF5F15 !important;
+}
+.swiper-pagination-bullet {
+  background: white; 
+  }
+  
+ .react-datepicker-wrapper input {
+  color: #ffffff85 !important; 
+}
+}
 /**Loader CSS**/
 /* From Uiverse.io by mobinkakei */ 
 #wifi-loader {
@@ -95,7 +131,14 @@ a.active {
   justify-content: center;
   align-items: center;
 }
-
+[data-theme="dark"]{
+  #wifi-loader {
+  --background: #FF5F15;
+  --front-color: #FF5F15;
+  --back-color: #ff5f1573;
+  --text-color: #6b331a;
+}
+}
 #wifi-loader svg {
   position: absolute;
   display: flex;

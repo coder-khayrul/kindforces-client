@@ -4,7 +4,7 @@ KindForces a full-featured web application for managing volunteer needs and acti
 
 ## 🌐 Live URL
 
-🔗 [Live Website](https://kindforces.netlify.app/)
+🔗 [https://kindforces.netlify.app](https://kindforces.netlify.app/)
 
 ## 🎯 Project Purpose
 

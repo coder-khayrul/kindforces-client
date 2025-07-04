@@ -33,9 +33,9 @@ const Hero = () => {
         },
     ];
     return (
-         <div className='min-h-screen flex items-center bg-white'>
+         <div className='min-h-screen flex items-center bg-second'>
             <Container>
-                <div className='bg-[#02175A10] rounded-2xl mt-8 py-10 mb-20'>
+                <div className='bg-light rounded-2xl mt-8 py-10 mb-20'>
                     <Swiper
                     spaceBetween={50}
                     slidesPerView={1}

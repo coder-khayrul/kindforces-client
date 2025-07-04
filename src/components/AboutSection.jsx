@@ -6,7 +6,7 @@ import { FiCheckCircle } from 'react-icons/fi';
 
 const AboutSection = () => {
     return (
-        <section className='py-20 bg-white'>
+        <section className='py-20 bg-second'>
             <Container>
                 <div className='flex flex-col lg:flex-row gap-10 lg:gap-5 items-center'>
                     <div className='w-full lg:w-1/2'>
@@ -14,16 +14,16 @@ const AboutSection = () => {
                     </div>
                     <div className="space-y-8 w-full lg:w-1/2">
                         <div>
-                            <div className="inline-flex items-center bg-blue-100 text-main px-3 py-1 rounded-full text-sm font-medium mb-4">
-                                <span className="w-2 h-2 bg-main rounded-full mr-2"></span>
+                            <div className="inline-flex items-center bg-light text-txt1 px-3 py-1 rounded-full text-sm font-medium mb-4">
+                                <span className="w-2 h-2 bg-two rounded-full mr-2"></span>
                                 About Platform
                             </div>
-                            <h2 className="text-[30px] md:text-[42px] font-bold text-main mb-6 leading-tight">
+                            <h2 className="text-[30px] md:text-[42px] font-bold text-txt1 mb-6 leading-tight">
                                 We Are The Best Online
                                 <br />
                                 <span className="text-two">Volunteer Management</span> Platform
                             </h2>
-                            <p className="text-gray-600 text-[16px] leading-relaxed">
+                            <p className="text-txt2 text-[16px] leading-relaxed">
                                 Our platform connects passionate volunteers with meaningful opportunities to make a difference. We make it simple for organizations to post needs, manage volunteers, and track impact — all in one place. Whether you're looking to give your time or grow your cause, we’re here to help you thrive.
                             </p>
                         </div>
@@ -35,10 +35,10 @@ const AboutSection = () => {
                                     <AiOutlineSafety className='text-two group-hover:text-white duration-500' size={25} />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-semibold text-main group-hover:text-two duration-500  mb-2">
+                                    <h3 className="text-lg font-semibold text-txt group-hover:text-two duration-500  mb-2">
                                         Trusted Partner
                                     </h3>
-                                    <p className="text-gray-600 text-[16px]">
+                                    <p className="text-txt2 text-[16px]">
                                         We've partnered with over 500 nonprofit organizations to help streamline their volunteer efforts.
                                     </p>
                                 </div>
@@ -48,10 +48,10 @@ const AboutSection = () => {
                                     <BsLightningCharge className='text-two group-hover:text-white duration-500' size={25} />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-semibold text-main group-hover:text-two duration-500  mb-2">
+                                    <h3 className="text-lg font-semibold text-txt group-hover:text-two duration-500  mb-2">
                                         Fastpace Platform
                                     </h3>
-                                    <p className="text-gray-600">
+                                    <p className="text-txt2">
                                        With thousands of volunteers matched and hundreds of successful events managed, our system is tested and trusted.
                                     </p>
                                 </div>
@@ -61,10 +61,10 @@ const AboutSection = () => {
                                     <FiCheckCircle className='text-two group-hover:text-white duration-500' size={25} />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-semibold text-main group-hover:text-two duration-500  mb-2">
+                                    <h3 className="text-lg font-semibold text-txt group-hover:text-two duration-500  mb-2">
                                         Tested Reliability
                                     </h3>
-                                    <p className="text-gray-600">
+                                    <p className="text-txt2">
                                         Fastpace Platform
                                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et.
                                     </p>

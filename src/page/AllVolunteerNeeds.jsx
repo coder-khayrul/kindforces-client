@@ -25,47 +25,45 @@ const AllVolunteerNeeds = () => {
             <Helmet>
                 <title>All Volunteer Needs | KindForces</title>
             </Helmet>
-            <section className='py-20'>
+            <section className='py-20 bg-second'>
                 <Container>
                     <div className='flex items-center justify-center flex-col mb-12 gap-3'>
-                        <h2 className='font-semibold text-[30px] md:text-[42px] text-center text-main'>Find Volunteer<span className='text-two'> Opportunities</span> </h2>
-                        <p className='flex items-center gap-2 text-third text-[15px] font-normal text-center w-[90%] md:w-[65%]'>
+                        <h2 className='font-semibold text-[30px] md:text-[42px] text-center text-txt1'>Find Volunteer<span className='text-two'> Opportunities</span> </h2>
+                        <p className='flex items-center gap-2 text-txt2 text-[15px] font-normal text-center w-[90%] md:w-[65%]'>
                             Explore all our current volunteer requests in one place. Use the search box below to find causes that match your interests, skills, help can make a real difference.
                         </p>
                     </div>
-                    <div className='flex items-center flex-col sm:flex-row justify-between mb-18'>
-                        <div className='flex items-center justify-center '>
-                            <form className='relative flex items-center w-[95%] md:w-[80%] xl:w-[700px]'>
+                    <div className='flex items-center flex-col sm:flex-row justify-between mb-18 border-b border-light-border pb-5 gap-5'>
+                        <div className='flex items-center justify-start w-full sm:w-7/12'>
+                            <form className='relative flex items-center w-full'>
                                 <input
-                                    className='h-[50px] w-full border border-[#02175A20] rounded-[50px] px-5 focus:outline-1 outline-main outline-offset-0 focus:outline-offset-4 duration-700'
+                                    className='h-[50px] w-full border border-light-border rounded-[50px] px-5 focus:outline-1 outline-light-border outline-offset-0 focus:outline-offset-4 duration-700 '
                                     onChange={handleSearchInput}
                                     type="search"
                                     name="postSearch"
                                     placeholder='Search volunteer opportunities by title'
                                     id="postSearch"
                                     required />
-                                <div className=' text-[#02175A50] grid place-items-center absolute right-[15px] top-[50%] translate-y-[-50%] duration-700 '>
+                                <div className=' text-txt2 grid place-items-center absolute right-[15px] top-[50%] translate-y-[-50%] duration-700 '>
                                     <IoSearchOutline size={25} />
                                 </div>
                             </form>
                         </div>
-                        <div className='flex items-center gap-4'>
-                            <span className='text-[15px] text-gray-800 font-medium me-2'>Change Layout:</span>
+                        <div className='flex items-center gap-4 '>
+                            <span className='text-[15px] text-txt2 font-medium me-2'>Change Layout:</span>
                             <button
                                 onClick={() => setIsGrid(true)}
-                                className={`text-gray-500 hover:text-main duration-500 cursor-pointer ${isGrid && "text-main"}`}>
+                                className={`text-gray-500 hover:text-txt1 duration-500 cursor-pointer ${isGrid && "text-txt1"}`}>
                                 <CiGrid41 size={30} />
                             </button>
                             <button 
                             onClick={() => setIsGrid(false)}
-                            className={`text-gray-500 hover:text-main duration-500 cursor-pointer ${isGrid || "text-main"}`}>
+                            className={`text-gray-500 hover:text-txt1 duration-500 cursor-pointer ${isGrid || "text-txt1"}`}>
                                 <CiCircleList size={30} />
                             </button>
                         </div>
                     </div>
-
                     <div>
-
                         <p className='mb-10 text-slate-500'>{searchTerm ? `Found ${posts.length} volunteer opportunities matching "${searchTerm}"` : `Showing all ${posts.length} volunteer opportunities`}  </p>
 
                         {

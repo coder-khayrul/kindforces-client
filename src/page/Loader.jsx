@@ -2,7 +2,7 @@ import React from 'react';
 
 const Loader = () => {
     return (
-        <div className='bg-white flex items-center justify-center h-screen'>
+        <div className='bg-second flex items-center justify-center h-screen'>
             <div id="wifi-loader">
                 <svg className="circle-outer" viewBox="0 0 86 86">
                     <circle className="back" cx="43" cy="43" r="40"></circle>

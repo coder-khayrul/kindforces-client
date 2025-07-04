@@ -47,9 +47,9 @@ const MyVmApplications = ({ myApplications }) => {
     }
 
     return (
-        <table id='table' className="table border border-[#02175A10] shadow-cc">
+        <table id='table' className="table border border-light-border shadow-cc">
             <thead>
-                <tr className='bg-[#02175A10] h-12 '>
+                <tr className='bg-light h-12 '>
                     <th>Title</th>
                     <th>Organization</th>
                     <th>Applied Date</th>
