@@ -85,7 +85,7 @@ const AllVolunteerNeeds = () => {
                                 (
                                     <div className='flex flex-col items-center justify-center py-5'>
                                         <div>
-                                            <img className='w-[300px]' src="./image/not-found.jpg" alt="" />
+                                            <img className='w-[300px]' src="./image/not-found.png" alt="" />
                                         </div>
                                         <h1 className='text-4xl font-extrabold'>No Result Found!</h1>
                                         <p className='text-slate-500 text-center w-[90%] md:w-[60%] mt-4'>We couldn't find any volunteer posts matching your search.

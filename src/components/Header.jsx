@@ -29,7 +29,7 @@ const Header = () => {
     return (
         <header className='bg-second py-3'>
             <Container>
-                <div className="navbar bg-main px-5 py-2 rounded-lg  md:rounded-2xl">
+                <div className="navbar bg-main px-5 py-2 rounded-lg  md:rounded-2xl justify-between">
                     <div className="navbar-start">
                         <div className=" text-xl">
                             <img className='w-8/12 md:w-full' src="./image/kindforces.png" alt="" />
@@ -40,8 +40,8 @@ const Header = () => {
                             {navLinks}
                         </ul>
                     </div>
-                    <div className="navbar-end flex items-center gap-3">
-                        <div className="drawer lg:hidden justify-end">
+                    <div className="navbar-end flex items-center  gap-3">
+                        <div className="drawer w-fit lg:hidden justify-end">
                             <input id="my-drawer" type="checkbox" className="drawer-toggle" />
                             <div className="drawer-content">
                                 {/* Page content here */}
@@ -66,7 +66,7 @@ const Header = () => {
                                             setIsCardVisible(prevSate => !prevSate)
                                             setIsVisible(false)
                                         }}
-                                        className='px-3 py-2 bg-main-dark rounded-[50px] flex  items-center gap-2 group  relative'>
+                                        className='py-2 bg-main-dark rounded-[50px] flex  items-center  gap-3 group  relative'>
                                         <img className='w-10 h-10 rounded-full object-cover border-2 border-white' src={user.photoURL} alt="" />
                                         <div>
                                             <IoIosArrowDropdown size={40} className='text-slate-200 group-hover:text-two duration-700' />
