@@ -86,6 +86,5 @@ Split into:
 | `express`             | Backend framework                             |
 | `mongoose`            | MongoDB ODM                                   |
 | `cors`                | Cross-origin requests                         |
-| `bcryptjs`            | Password hashing (optional if used manually)  |
 | `tailwindcss`         | Styling                                        |
 | `daisyui`             | UI Components (Theme switching, modals etc.)  |
